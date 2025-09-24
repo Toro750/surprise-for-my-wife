@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Princess 🌻</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to bottom, #cce7ff, #fceabb);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .sunflower {
+      position: relative;
+      width: 250px;
+      height: 250px;
+    }
+
+    .petal {
+      position: absolute;
+      width: 100px;
+      height: 50px;
+      background: #ffcc00;
+      border-radius: 50px 50px 0 0;
+      transform-origin: bottom center;
+      cursor: pointer;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .petal.clicked {
+      opacity: 0.4;
+      transform: scale(0.8);
+    }
+
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      background: #5a3d1e;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+      min-height: 60px;
+      padding: 0 20px;
+    }
+
+    .final-message {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff3366;
+      display: none;
+      margin-top: 15px;
+    }
+
+    .note {
+      position: absolute;
+      bottom: 10px;
+      font-size: 16px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="sunflower">
+    <div class="center">🌻</div>
+    <!-- 7 petals -->
+    <div class="petal" style="top:0; left:75px; transform: rotate(0deg);"></div>
+    <div class="petal" style="top:20px; left:150px; transform: rotate(50deg);"></div>
+    <div class="petal" style="top:85px; left:180px; transform: rotate(100deg);"></div>
+    <div class="petal" style="top:150px; left:135px; transform: rotate(150deg);"></div>
+    <div class="petal" style="top:150px; left:25px; transform: rotate(210deg);"></div>
+    <div class="petal" style="top:85px; left:-30px; transform: rotate(260deg);"></div>
+    <div class="petal" style="top:20px; left:0; transform: rotate(310deg);"></div>
+  </div>
+
+  <div class="message">Tap on each petal 🌻</div>
+  <div class="final-message">I love you, my princess. Forever yours, Raj 💙</div>
+  <div class="note">P.S. — I miss your pictures and you saying ettooo 🥺💙</div>
+
+  <script>
+    const petals = document.querySelectorAll('.petal');
+    const messageBox = document.querySelector('.message');
+    const finalMessage = document.querySelector('.final-message');
+
+    const messages = [
+      "No matter how many miles are between us, my love for you only grows stronger every day.",
+      "I’m loyal to you, only you. Always have been, always will be.",
+      "One day, I’ll hold your hand not just in dreams, but at our wedding, and call you my wife forever.",
+      "You’re stronger than you know, braver than you believe, and I’ll always remind you of that.",
+      "With me, you’ll always have a home — a safe place where you’re loved endlessly.",
+      "Among millions, you’re my one. My rare, precious sunflower.",
+      "No distance, no fear, no storm can ever break what we have. We are forever, my princess."
+    ];
+
+    let clickedCount = 0;
+
+    petals.forEach((petal, index) => {
+      petal.addEventListener('click', () => {
+        if (!petal.classList.contains('clicked')) {
+          petal.classList.add('clicked');
+          messageBox.innerText = messages[index];
+          clickedCount++;
+
+          if (clickedCount === petals.length) {
+            messageBox.innerText = "";
+            finalMessage.style.display = "block";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
